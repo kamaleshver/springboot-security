@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: spring-security-demo
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:3306/springboot-security
+    username: root
+    password: Kamal@@##003
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
