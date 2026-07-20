@@ -31,6 +31,12 @@ public class userController {
         return userRespository.findAll();
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<userEntity> getUserById(@PathVariable Long id){
+        userEntity User = userRespository.findById(id).orElseThrow(()-> new RuntimeException("user Not Found"));
+        return ResponseEntity.ok(User);
+    }
+
     @PostMapping
     public ResponseEntity<@NonNull userEntity> addUser(@Valid @RequestBody userEntity user){
         userEntity useDetails = new userEntity();
