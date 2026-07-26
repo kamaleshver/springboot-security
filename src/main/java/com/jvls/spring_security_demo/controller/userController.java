@@ -31,13 +31,20 @@ public class userController {
         return userRespository.findAll();
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<userEntity> getUserById(@PathVariable Long id){
+        userEntity User = userRespository.findById(id).orElseThrow(()-> new RuntimeException("user Not Found"));
+        return ResponseEntity.ok(User);
+    }
+
     @PostMapping
     public ResponseEntity<@NonNull userEntity> addUser(@Valid @RequestBody userEntity user){
-        userEntity useDetails = new userEntity();
-        useDetails.setUserName(user.getUserName());
-        useDetails.setPassword(passwordEncoder.encode(user.getPassword()));
-        useDetails.setRole(user.getRole());
-        userEntity userData = userRespository.save(useDetails);
+//        userEntity useDetails = new userEntity();
+//        useDetails.setUserName(user.getUserName());
+//        useDetails.setPassword(passwordEncoder.encode(user.getPassword()));
+//        useDetails.setRole(user.getRole());
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        userEntity userData = userRespository.save(user);
         return ResponseEntity.ok(userData);
     }
 
